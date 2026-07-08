@@ -12,6 +12,7 @@ import extension.testCommonDependencies
 plugins {
     id("io.element.android-compose-library")
     id("kotlin-parcelize")
+    alias(libs.plugins.kotlin.serialization)
 }
 
 android {
@@ -20,6 +21,22 @@ android {
         unitTests {
             isIncludeAndroidResources = true
         }
+    }
+    buildFeatures {
+        buildConfig = true
+    }
+    defaultConfig {
+        // SIRENBERT FastAPI server URL. Change this when the laptop running the
+        // FastAPI server moves between networks (home/work/other). The phone must
+        // be on the same Wi-Fi network as the laptop and the network security
+        // config (network_security_config.xml) must permit cleartext to this host.
+        buildConfigField("String", "SIRENBERT_API_URL", "\"http://10.0.0.248:8000\"")
+    }
+    androidResources {
+        // ONNX model files are loaded via memory-mapped I/O at runtime. Compressed
+        // entries can't be mmap'd, so they must ship uncompressed in the APK.
+        // The .data suffix carries the external_data weights for stage1.onnx.
+        noCompress += listOf("onnx", "data", "tflite")
     }
 }
 
@@ -69,6 +86,12 @@ dependencies {
     implementation(projects.libraries.uiUtils)
     implementation(projects.libraries.testtags)
     implementation(projects.features.networkmonitor.api)
+    // SIRENBERT FastAPI client (Phase A.2): direct OkHttp POST to /predict.
+    implementation(platform(libs.network.okhttp.bom))
+    implementation(libs.network.okhttp)
+    implementation(libs.serialization.json)
+    // SIRENBERT on-device inference (Phase A.4 / Build 2): ONNX Runtime Android.
+    implementation(libs.sirenbert.onnxruntime)
     implementation(projects.services.analytics.compose)
     implementation(projects.services.appnavstate.api)
     implementation(projects.services.toolbox.api)

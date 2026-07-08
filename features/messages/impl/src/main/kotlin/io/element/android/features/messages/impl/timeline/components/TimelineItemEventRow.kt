@@ -160,6 +160,7 @@ fun TimelineItemEventRow(
     timelineProtectionState: TimelineProtectionState,
     isLastOutgoingMessage: Boolean,
     displayThreadSummaries: Boolean,
+    displaySirenbert: Boolean,
     onEventClick: () -> Unit,
     onLongClick: () -> Unit,
     onLinkClick: (Link) -> Unit,
@@ -188,6 +189,9 @@ fun TimelineItemEventRow(
             onLongClick = onLongClick,
             eventSink = eventSink,
             modifier = contentModifier,
+            showSirenbert = displaySirenbert,
+            sirenbertRole = if (event.isMine) "T" else "S",
+            sirenbertMessageId = event.eventId?.value.orEmpty(),
             onContentLayoutChange = onContentLayoutChange
         )
     },

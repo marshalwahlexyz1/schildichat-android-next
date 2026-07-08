@@ -154,6 +154,20 @@ class TimelinePresenter(
         val displayThreadSummaries by produceState(false) {
             value = featureFlagService.isFeatureEnabled(FeatureFlags.Threads)
         }
+        // Use the *flow* variant so toggling the SIRENBERT flag at runtime takes effect
+        // without restarting the app.
+        val displaySirenbert by featureFlagService.isFeatureEnabledFlow(FeatureFlags.Sirenbert)
+            .collectAsState(initial = false)
+        val displaySirenbertOnDevice by featureFlagService
+            .isFeatureEnabledFlow(FeatureFlags.SirenbertOnDevice)
+            .collectAsState(initial = false)
+        LaunchedEffect(displaySirenbert, displaySirenbertOnDevice) {
+            Timber.tag("SIRENBERT").d(
+                "displaySirenbert=%s onDevice=%s",
+                displaySirenbert,
+                displaySirenbertOnDevice,
+            )
+        }
 
         fun handleEvent(event: TimelineEvent) {
             when (event) {
@@ -346,6 +360,8 @@ class TimelinePresenter(
             messageShieldDialogData = messageShieldDialogData.value,
             resolveVerifiedUserSendFailureState = resolveVerifiedUserSendFailureState,
             displayThreadSummaries = displayThreadSummaries,
+            displaySirenbert = displaySirenbert,
+            displaySirenbertOnDevice = displaySirenbertOnDevice,
             eventSink = ::handleEvent,
         )
     }

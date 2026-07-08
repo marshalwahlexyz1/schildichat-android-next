@@ -60,6 +60,7 @@ internal fun TimelineItemRow(
     timelineProtectionState: TimelineProtectionState,
     focusedEventId: EventId?,
     displayThreadSummaries: Boolean,
+    displaySirenbert: Boolean,
     onUserDataClick: (MatrixUser) -> Unit,
     onLinkClick: (Link) -> Unit,
     onLinkLongClick: (Link) -> Unit,
@@ -86,6 +87,9 @@ internal fun TimelineItemRow(
                 onLongClick = { onLongClick(event) },
                 eventSink = eventSink,
                 modifier = contentModifier,
+                showSirenbert = displaySirenbert,
+                sirenbertRole = if (event.isMine) "T" else "S",
+                sirenbertMessageId = event.eventId?.value.orEmpty(),
                 onContentLayoutChange = onContentLayoutChange
             )
         },
@@ -168,6 +172,7 @@ internal fun TimelineItemRow(
                             timelineProtectionState = timelineProtectionState,
                             isLastOutgoingMessage = isLastOutgoingMessage,
                             displayThreadSummaries = displayThreadSummaries,
+                            displaySirenbert = displaySirenbert,
                             onEventClick = { onContentClick(timelineItem) },
                             onLongClick = { onLongClick(timelineItem) },
                             onLinkClick = onLinkClick,
@@ -196,6 +201,7 @@ internal fun TimelineItemRow(
                     isLastOutgoingMessage = isLastOutgoingMessage,
                     focusedEventId = focusedEventId,
                     displayThreadSummaries = displayThreadSummaries,
+                    displaySirenbert = displaySirenbert,
                     onClick = onContentClick,
                     onLongClick = onLongClick,
                     inReplyToClick = inReplyToClick,

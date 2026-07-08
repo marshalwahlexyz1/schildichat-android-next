@@ -46,6 +46,7 @@ fun TimelineItemGroupedEventsRow(
     isLastOutgoingMessage: Boolean,
     focusedEventId: EventId?,
     displayThreadSummaries: Boolean,
+    displaySirenbert: Boolean,
     onClick: (TimelineItem.Event) -> Unit,
     onLongClick: (TimelineItem.Event) -> Unit,
     inReplyToClick: (EventId) -> Unit,
@@ -71,6 +72,9 @@ fun TimelineItemGroupedEventsRow(
                 modifier = contentModifier,
                 onContentClick = null,
                 onLongClick = { onLongClick(event) }, // SC: non-null
+                showSirenbert = displaySirenbert,
+                sirenbertRole = if (event.isMine) "T" else "S",
+                sirenbertMessageId = event.eventId?.value.orEmpty(),
                 onContentLayoutChange = onContentLayoutChange
             )
         },
@@ -91,6 +95,7 @@ fun TimelineItemGroupedEventsRow(
         focusedEventId = focusedEventId,
         isLastOutgoingMessage = isLastOutgoingMessage,
         displayThreadSummaries = displayThreadSummaries,
+        displaySirenbert = displaySirenbert,
         onClick = onClick,
         onLongClick = onLongClick,
         inReplyToClick = inReplyToClick,
@@ -118,6 +123,7 @@ private fun TimelineItemGroupedEventsRowContent(
     focusedEventId: EventId?,
     isLastOutgoingMessage: Boolean,
     displayThreadSummaries: Boolean,
+    displaySirenbert: Boolean,
     onClick: (TimelineItem.Event) -> Unit,
     onLongClick: (TimelineItem.Event) -> Unit,
     inReplyToClick: (EventId) -> Unit,
@@ -143,6 +149,9 @@ private fun TimelineItemGroupedEventsRowContent(
                 modifier = contentModifier,
                 onContentClick = null,
                 onLongClick = { onLongClick(event) }, // SC: non-null
+                showSirenbert = displaySirenbert,
+                sirenbertRole = if (event.isMine) "T" else "S",
+                sirenbertMessageId = event.eventId?.value.orEmpty(),
                 onContentLayoutChange = onContentLayoutChange
             )
         },
@@ -175,6 +184,7 @@ private fun TimelineItemGroupedEventsRowContent(
                         isLastOutgoingMessage = isLastOutgoingMessage,
                         focusedEventId = focusedEventId,
                         displayThreadSummaries = displayThreadSummaries,
+                        displaySirenbert = displaySirenbert,
                         onUserDataClick = onUserDataClick,
                         onLinkClick = onLinkClick,
                         onLinkLongClick = onLinkLongClick,
@@ -218,6 +228,7 @@ internal fun TimelineItemGroupedEventsRowContentExpandedPreview() = ElementPrevi
         focusedEventId = events.events.first().eventId,
         isLastOutgoingMessage = false,
         displayThreadSummaries = false,
+        displaySirenbert = false,
         onClick = {},
         onLongClick = {},
         onLinkLongClick = {},
@@ -245,6 +256,7 @@ internal fun TimelineItemGroupedEventsRowContentCollapsePreview() = ElementPrevi
         focusedEventId = null,
         isLastOutgoingMessage = false,
         displayThreadSummaries = false,
+        displaySirenbert = false,
         onClick = {},
         onLongClick = {},
         onLinkLongClick = {},

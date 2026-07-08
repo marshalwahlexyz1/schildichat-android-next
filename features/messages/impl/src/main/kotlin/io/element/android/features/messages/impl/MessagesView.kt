@@ -210,6 +210,12 @@ fun MessagesView(
     val syncReadMarkerAndReceipt = ScPrefs.SYNC_READ_RECEIPT_AND_MARKER.value()
 
     val expandableState = rememberExpandableBottomSheetLayoutState()
+    // SIRENBERT: expose the room id + on-device toggle to the badge composables
+    // rendered deep inside the timeline, without threading them through every row.
+    androidx.compose.runtime.CompositionLocalProvider(
+        io.element.android.features.messages.impl.sirenbert.LocalSirenbertRoomId provides state.roomId.value,
+        io.element.android.features.messages.impl.sirenbert.LocalSirenbertOnDevice provides state.timelineState.displaySirenbertOnDevice,
+    ) {
     ExpandableBottomSheetLayout(
         modifier = modifier
                 .fillMaxSize()
@@ -427,6 +433,7 @@ fun MessagesView(
         },
         state = state.linkState,
     )
+    } // close CompositionLocalProvider(LocalSirenbertRoomId)
 }
 
 @Composable
