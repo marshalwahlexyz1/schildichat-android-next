@@ -162,7 +162,7 @@ network_retrofit_converter_serialization = { module = "com.squareup.retrofit2:co
 # Pin to >=1.21 so the shipped .so files are 16 KB-page-size aligned
 # (Android 15+ requirement; 1.18 ships 4 KB-aligned .so and triggers
 # the "this app isn't 16 KB compatible" install warning).
-sirenbert_onnxruntime = "com.microsoft.onnxruntime:onnxruntime-android:1.26.0"
+sirenbert_litert = "com.google.ai.edge.litert:litert:1.0.1"
 
 # Quality
 # Reference ktlint-cli so that Renovate can check if a new version is available.

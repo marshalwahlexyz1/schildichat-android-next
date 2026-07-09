@@ -91,7 +91,7 @@ dependencies {
     implementation(libs.network.okhttp)
     implementation(libs.serialization.json)
     // SIRENBERT on-device inference (Phase A.4 / Build 2): ONNX Runtime Android.
-    implementation(libs.sirenbert.onnxruntime)
+    implementation(libs.sirenbert.litert)
     implementation(projects.services.analytics.compose)
     implementation(projects.services.appnavstate.api)
     implementation(projects.services.toolbox.api)
